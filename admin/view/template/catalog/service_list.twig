@@ -1,0 +1,37 @@
+<form id="form-service" method="post" data-oc-toggle="ajax" data-oc-load="{{ action }}" data-oc-target="#service">
+  <div class="row mb-3">
+    <div class="col-md-4"><label class="form-label">Service type</label><select class="form-select" onchange="$('#service').load('{{ action }}&service_type=' + encodeURIComponent(this.value));"><option value="">All services</option><option value="general"{% if service_type == 'general' %} selected{% endif %}>General</option><option value="mobile_recharge"{% if service_type == 'mobile_recharge' %} selected{% endif %}>Mobile Recharge</option><option value="salon"{% if service_type == 'salon' %} selected{% endif %}>Salon / Appointment</option><option value="repair"{% if service_type == 'repair' %} selected{% endif %}>Repair</option><option value="delivery"{% if service_type == 'delivery' %} selected{% endif %}>Delivery</option><option value="consulting"{% if service_type == 'consulting' %} selected{% endif %}>Consulting</option></select></div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover">
+      <thead>
+        <tr>
+          <th class="text-center" style="width: 1px;"><input type="checkbox" onclick="$('input[name*=\'selected\']').prop('checked', $(this).prop('checked'));" class="form-check-input"/></th>
+          <th><a href="{{ sort_title }}"{% if sort == 'id.title' %} class="{{ order|lower }}"{% endif %}>{{ column_title }}</a></th>
+          <th class="text-end"><a href="{{ sort_sort_order }}"{% if sort == 'i.sort_order' %} class="{{ order|lower }}"{% endif %}>{{ column_sort_order }}</a></th>
+          <th class="text-end">{{ column_action }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if services %}
+          {% for service in services %}
+            <tr{% if not service.status %} class="table-active opacity-50"{% endif %}>
+              <td class="text-center"><input type="checkbox" name="selected[]" value="{{ service.service_id }}" class="form-check-input"/></td>
+              <td>{{ service.title }}</td>
+              <td class="text-end">{{ service.sort_order }}</td>
+              <td class="text-end"><a href="{{ service.edit }}" data-bs-toggle="tooltip" title="{{ button_edit }}" class="btn btn-primary"><i class="fa-solid fa-pencil"></i></a></td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td class="text-center" colspan="4">{{ text_no_results }}</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+  <div class="row">
+    <div class="col-sm-6 text-start">{{ pagination }}</div>
+    <div class="col-sm-6 text-end">{{ results }}</div>
+  </div>
+</form>

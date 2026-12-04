@@ -1,0 +1,16 @@
+{{ header }}
+<div id="service" class="container">
+  <ul class="breadcrumb"><li><a href="{{ continue }}">{{ text_home }}</a></li><li>{{ title }}</li></ul>
+  <div class="row"><div class="col-md-8 offset-md-2">
+    <h1>{{ title }}</h1><p>{{ description }}</p><div class="card mb-4"><div class="card-body"><h3>{{ package_name }}</h3><p>{{ package_description }}</p>{% if price %}<strong>{{ price }}</strong>{% endif %}{% if benefits %}<hr><div>{{ benefits|nl2br }}</div>{% endif %}{% if extra_benefits %}<hr><div>{{ extra_benefits|nl2br }}</div>{% endif %}</div></div>
+    {% if errors %}<div class="alert alert-danger">{% for error in errors %}<div>{{ error }}</div>{% endfor %}</div>{% endif %}
+    <div class="card"><div class="card-body"><form action="{{ action }}" method="post">
+      <h3>{{ heading_title }}</h3>
+      <div class="row"><div class="col-md-6 mb-3"><label>{{ entry_customer_name }}</label><input name="customer_name" value="{{ customer_name }}" class="form-control" required></div><div class="col-md-6 mb-3"><label>{{ entry_email }}</label><input type="email" name="email" value="{{ email }}" class="form-control" required></div></div>
+      <div class="row"><div class="col-md-6 mb-3"><label>{{ entry_telephone }}</label><input name="telephone" value="{{ telephone }}" class="form-control" required></div><div class="col-md-6 mb-3"><label>{{ entry_address }}</label><input name="address" value="{{ address }}" class="form-control"></div></div>
+      {% if service_type == 'mobile_recharge' %}<div class="alert alert-info">{{ entry_mobile_number }} / {{ entry_operator }} / {{ entry_amount }}</div><div class="row"><div class="col-md-4 mb-3"><label>{{ entry_mobile_number }}</label><input name="mobile_number" class="form-control" required></div><div class="col-md-4 mb-3"><label>{{ entry_operator }}</label><select name="operator" class="form-select" required><option value="">--</option><option>Airtel</option><option>Jio</option><option>Vi</option><option>BSNL</option></select></div><div class="col-md-4 mb-3"><label>{{ entry_amount }}</label><input type="number" name="amount" min="1" class="form-control" required></div></div>{% elseif service_type == 'salon' %}<div class="row"><div class="col-md-6 mb-3"><label>{{ entry_booking_date }}</label><input type="date" name="booking_date" class="form-control" required></div><div class="col-md-6 mb-3"><label>{{ entry_booking_time }}</label><input name="booking_time" class="form-control"></div></div><div class="mb-3"><label>{{ entry_salon_service }}</label><select name="salon_service" class="form-select" required><option value="">--</option><option>Haircut</option><option>Hair Spa</option><option>Facial</option><option>Makeup</option></select></div>{% else %}<div class="row"><div class="col-md-6 mb-3"><label>{{ entry_booking_date }}</label><input type="date" name="booking_date" class="form-control"></div><div class="col-md-6 mb-3"><label>{{ entry_booking_time }}</label><input name="booking_time" class="form-control"></div></div>{% endif %}
+      <div class="mb-3"><label>{{ entry_details }}</label><textarea name="details" rows="4" class="form-control"></textarea></div><button class="btn btn-primary" type="submit">{{ button_submit }}</button>
+    </form></div></div>
+  </div></div>
+</div>
+{{ footer }}

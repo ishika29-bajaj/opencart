@@ -1,0 +1,68 @@
+# =====================================
+# OpenCart Configuration Files
+# =====================================
+/config.php
+/admin/config.php
+
+# =====================================
+# OpenCart Storage
+# =====================================
+/system/storage/cache/
+/system/storage/logs/
+/system/storage/session/
+/system/storage/download/
+/system/storage/upload/
+/system/storage/backup/
+/system/storage/modification/
+
+# OpenCart 4 additional storage
+/storage/
+
+# =====================================
+# Image Cache
+# =====================================
+/image/cache/
+
+# =====================================
+# Temporary and Backup Files
+# =====================================
+*.log
+*.tmp
+*.bak
+*.old
+*.sql
+*.zip
+*.tar
+*.gz
+
+# =====================================
+# Environment Files
+# =====================================
+.env
+.env.*
+!.env.example
+
+# =====================================
+# IDE Files
+# =====================================
+.vscode/
+.idea/
+
+# =====================================
+# Operating System
+# =====================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================================
+# Dependencies
+# =====================================
+/node_modules/
+/vendor/
+
+# =====================================
+# PHP Tools
+# =====================================
+.phpunit.cache/
+.php-cs-fixer.cache

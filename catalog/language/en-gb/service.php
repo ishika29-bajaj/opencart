@@ -1,0 +1,22 @@
+<?php
+$_['text_home'] = 'Home';
+$_['heading_title'] = 'Book this service';
+$_['heading_success'] = 'Request submitted';
+$_['text_success'] = 'Thank you. Your service request has been submitted and our team will contact you shortly.';
+$_['entry_customer_name'] = 'Full name';
+$_['entry_email'] = 'Email address';
+$_['entry_telephone'] = 'Mobile number';
+$_['entry_address'] = 'Address';
+$_['entry_booking_date'] = 'Preferred date';
+$_['entry_booking_time'] = 'Preferred time';
+$_['entry_mobile_number'] = 'Recharge mobile number';
+$_['entry_operator'] = 'Operator';
+$_['entry_amount'] = 'Recharge amount';
+$_['entry_salon_service'] = 'Salon service';
+$_['entry_details'] = 'Additional details';
+$_['button_submit'] = 'Submit booking request';
+$_['button_continue'] = 'Continue';
+$_['error_required'] = 'This field is required.';
+$_['error_email'] = 'Please enter a valid email address.';
+$_['error_mobile_fields'] = 'Please enter the recharge number, operator, and amount.';
+$_['error_salon_fields'] = 'Please select an appointment date and salon service.';
